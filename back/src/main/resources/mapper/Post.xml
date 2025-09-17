@@ -7,7 +7,7 @@
     <select id="getPostList" resultType="PostBean">
         SELECT P.UID, P.GROUPUID, P.USERUID, P.TITLE, P.CONTENT, P.CATEGORY1UID, P.CATEGORY2UID, P.UPDATEDATE
         FROM POST P
-        WHERE P.USERUID = #{userUid} AND P.GROUPUID = #{groupUid}
+        WHERE P.GROUPUID = #{groupUid}
         <if test="category1Uid != null and category1Uid > 0">
             AND P.CATEGORY1UID = #{category1Uid}
         </if>
@@ -29,7 +29,7 @@
     <select id="getPostListCount">
         SELECT COUNT(*)
         FROM POST P
-        WHERE P.USERUID = #{userUid} AND P.GROUPUID = #{groupUid}
+        WHERE P.GROUPUID = #{groupUid}
         <if test="category1Uid != null and category1Uid > 0">
             AND P.CATEGORY1UID = #{category1Uid}
         </if>
@@ -45,8 +45,8 @@
     </select>
 
     <select id="getPostDetail" resultType="PostBean">
-        SELECT P.UID, P.GROUPUID, P.USERUID, P.TITLE, P.CONTENT, P.CATEGORY1UID, P.CATEGORY2UID, P.UPDATEDATE
-        FROM POST P
+        SELECT P.UID, P.GROUPUID, P.USERUID, P.TITLE, P.CONTENT, P.CATEGORY1UID, P.CATEGORY2UID, P.UPDATEDATE, U.`NAME` AS userName
+        FROM POST P INNER JOIN `USER` U ON (P.USERUID = U.UID)
         WHERE P.UID = #{uid}
     </select>
 

@@ -176,7 +176,11 @@ const Main = () => {
       </div>
       
       <div className="postMenu">
-        <button className="postMenuBtn" onClick={insertPost}>글쓰기</button>
+        {categoryList.length > 0 && 
+          <>
+            <button className="postMenuBtn mr10" onClick={insertPost}>글쓰기</button>
+          </>
+        }
         <select className="rowCountSelect" value={searchCount} onChange={(e) => { setSearchCount(Number(e.target.value)) }}>
           <option value="5">5</option>
           <option value="10">10</option>

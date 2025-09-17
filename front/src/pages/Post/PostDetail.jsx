@@ -10,6 +10,8 @@ const PostDetail = () => {
   const { groupUid, postUid } = useParams();
   const [postData, setPostData] = useState({})
   const [markdown, setMarkdown] = useState('');
+
+  const [isEdit, setIsEdit] = useState(false)
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -22,6 +24,10 @@ const PostDetail = () => {
       const res = await axios.post("/post/getPostDetail", {uid: postUid, groupUid: groupUid, userUid: userInfo.uid});
       if(res.data.status === 'success'){
         setPostData(res.data.result)
+
+        if(groupInfo.auth === 'MANAGER' || userInfo.name === res.data.result.userName){
+          setIsEdit(true)
+        }
       }else{
         alert(res.data.message)
         navigate(routes.main(groupUid));
@@ -59,10 +65,16 @@ const PostDetail = () => {
     <div>
       <div className="menuBtns">
         <button className="postMenuBtn" onClick={goPostList}>목록으로</button>
-        <div>
-          <button className="postMenuBtn mr10" onClick={deletePost}>삭제</button>
-          <button className="postMenuBtn" onClick={updatePost}>수정</button>
-        </div>
+
+        {isEdit && 
+          <>
+            <div>
+              <button className="postMenuBtn mr10" onClick={deletePost}>삭제</button>
+              <button className="postMenuBtn" onClick={updatePost}>수정</button>
+            </div>
+          </>
+        }
+        
       </div>
       <div className="postDetailHeader">
         <div className="postDetailTitle">{postData.title}</div>

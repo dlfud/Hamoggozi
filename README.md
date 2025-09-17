@@ -83,8 +83,10 @@ springboot 세팅 (3.5.3)
 - 로그인 시 틀려서 에러날 경우 팝업 처리
 - 로그인 아이디 이메일 형식 유효성 확인 로직 추가
 - 회원가입 시 아이디 겹칠 경우 회원가입 막기
+
 - post category 도메인 추가
-- 달력 할일 insert, update, delete
+- 달력 할일, 일정 insert, update, delete
+
 - 설정에서 post category 도메인 수정 페이지
 - 사용자 프로필 편집 및 설정 페이지
 - 사용자 프로필 이미지, 별명, 비밀번호 등등 수정 
@@ -99,7 +101,19 @@ springboot 세팅 (3.5.3)
 
 - 사용자 정보 수정 페이지 추가
 
-- Category관련 설정 및 검색 추가
+
+
+
+2025-09-17(수)
+- Unable to load class named [io.jsonwebtoken.impl.DefaultJwtParser] from the thread context, current, or system/application ClassLoaders. All heuristics have been exhausted. Class could not be found. Have you remembered to include the jjwt-impl.jar in your runtime classpath?
+해당 impl 모듈이 누락 오류 그래들 새로고침으로 수정
+- Main 페이지로 이동하는 메뉴 추가
+- category 없을 경우 글쓰기 버튼 숨김
+- 같은 그룹이라도 특정 사용자만의 게시글만 불러옴 -> 특정 그룹의 모든 글을 가져오도록 쿼리 수정
+- 게시글 적성한 사용자 이름 불러오도록 수정
+- 게시글 작성자 또는 해당 그룹 MANAGER 권한을 갖고있는 유저만 수정 및 삭제 버튼 볼 수 있도록 수정
+
+
 
 
 2025-08-12(화)

@@ -54,6 +54,10 @@ const Layout = () => {
   const goSetting = () => {
     navigate(routes.profile(groupUid))
   }
+
+  const goMain = () => {
+    navigate(routes.main(groupUid))
+  }
   
   const handleLogout = () => {
     localStorage.removeItem("jwtToken");
@@ -97,6 +101,10 @@ const Layout = () => {
           <div className='left'>
             <div className='calendar'>달력</div>
             <div className='menu'>
+              <div>
+                <div className={`parentCategory`} onClick={() => goMain()}>Main</div>
+              </div>
+
               {categoryList.map((parent) => (
                 <div key={parent.uid}>
                   <div className={`parentCategory ${selectedCategory.parent === parent.uid && selectedCategory.child === 0 ? 'on' : ''}`} onClick={() => goPostList(parent.uid, 0)}>{parent.name}</div>
@@ -105,9 +113,14 @@ const Layout = () => {
                   ))}
                 </div>
               ))}
-              <div>
-                <div className={`parentCategory ${!category1Uid && window.location.pathname.includes('/setting') ? 'on' : ''}`} onClick={() => goSetting()}>Setting</div>
-              </div>
+
+              {groupInfo && groupInfo.auth === 'MANAGER' && 
+                <>
+                  <div>
+                    <div className={`parentCategory ${!category1Uid && window.location.pathname.includes('/setting') ? 'on' : ''}`} onClick={() => goSetting()}>Setting</div>
+                  </div>
+                </>
+              }
             </div>
           </div>
 

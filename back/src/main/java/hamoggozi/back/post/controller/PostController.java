@@ -77,8 +77,8 @@ public class PostController {
             resultMap.put("message", "게시글을 확인 할 수 없습니다.");
         }else{
             PostBean postDetail = postService.getPostDetail(postBean);
-            String userId = jwtUtil.getUsername(token);
-            postDetail.setUserName(userId);
+            // String userId = jwtUtil.getUsername(token);
+            // postDetail.setUserName(userId);
             postDetail.setContent(htmlToMarkdown(postDetail.getContent()));
             resultMap.put("code", "200");
             resultMap.put("status", "success");
