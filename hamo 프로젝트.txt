@@ -1,0 +1,94 @@
+
+- 로그아웃 필요
+- ID받아서 로그인 확인 후 성공 시 화면넘김, 실패 시 알림창
+- 회원가입 로직 필요
+- 회원가입, 로그인 화면 필요
+- 공통 팝업 화면 필요
+- 
+
+- /diary처럼 붙었을 때 화면 안넘어감 -> 확인 필요
+- jquery cdn 다운받아서 파일 참조로 변경 필요
+
+- 화면 구성 필요
+- DB설계 필요
+- 디자인 필요
+- 퍼블 필요
+- CRUD작업 필요
+
+2025-02-16(일)
+- JSESSIONID 사용 x JWT로만 login, logout구현 시도
+
+
+
+2025-02-14(금)
+- logout 구현 실패
+
+
+2025-02-11(화)
+- jwt 사용 로그인 토큰 받아오기 성공
+- 공통 Bean 추가
+- Cors 설정 ->  React (http://localhost:3000)와 Spring Boot (http://localhost:8080)가 다른 도메인이라 CORS 필요!
+- JSESSIONID 사용 -> securityConfig 설정 추가, credentials: "include"로 react 쿠키 포함 추가
+
+
+2025-02-10(월)
+- JWT의존성 주입
+implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
+runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.5'
+runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.5'
+- config 세팅 버전 오류 참고 https://jypark1111.tistory.com/192
+- jwtUtil, jwtFilter, securityConfig추가
+
+
+2025-02-()9(일)
+- 데이터 갖고 오는지 테스트 완료
+- post로 데이터 보내기 완료
+
+
+2025-02-07(금)
+- mybatis의존성 추가 implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.2'
+    (MyBatis는 SQL을 XML 파일로 따로 관리)
+- service단 interface파일 추가
+- resources폴더로 xml파일 옮기고 yml설정 추가 (https://aljjabaegi.tistory.com/697 참고)
+- xml파일 resources폴더로 이동 및 yml설정 추가로 에러 해결
+- spring security 초기 로그인 화면 넘어가도록 application 수정
+- mybatis sql 설정 삭제 (git에는 올릴예정)
+
+
+2025-02-04(화)
+- user테이블, onelinediary테이블 생성 후 가라 데이터 추가
+- 일단 에러가 안나도록 xml파일이랑 controller, service, dao, dto 추가
+- 데이터 갖고오는지 테스트 필요함
+
+
+
+2025-02-02 (일)
+- 프로젝트 이름 변경으로 인한 mysql user (hamo / hamo) 생성
+- hamo 데이터 베이스 생성
+- 모듈 설치
+- 프로젝트 세팅 처음부터 해보는 중
+	spring boot 생성 후 yml 세팅
+- 현재 index.js 를 찾을 수 없다는 에러가 계속 뜨고 있음
+	-> package.json 에서 scripts에서  "server": "nodemon ./server/server.js",
+	이 부분 설정이 문제였던듯
+	-> 결국 전에 했던 프로젝트 package.json내용 가져와서 붙임
+
+
+2025-01-27 (월)
+- 프로젝트 세팅중
+	intelliJ 설치
+	git설치
+	mysql 설치 8.0.37
+	heidisql 설치
+	node.js 설치 22.13.1
+	vscode 설치
+	jdk 17.0.14 설치 및 환경설정 설정
+	vscode 에 node.js, react 설치
+	tomcat 설치 9.0.98
+	
+- 결국 처음 세팅 잘 안되서 전에 프로젝트 불러옴 -> 이름 설정 필요
+	npx create-react-app front -> react 설치
+	cd front -> 만들어진 front 폴더로 이동
+	npm install react@18 -> react-dom@18 통해서 버전 안맞는 오류 수정
+
+	npm install --save-dev nodemon -> nodemon설치
